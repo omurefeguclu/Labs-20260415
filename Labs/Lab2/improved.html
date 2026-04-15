@@ -2,29 +2,59 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Improved Login Form</title>
     <link rel="stylesheet" href="improved.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Login</h1>
-        <form id="loginForm">
+    <main class="container" role="main" aria-labelledby="loginTitle">
+        <h1 id="loginTitle">Login</h1>
+        <p id="formHelp" class="assistive-text">
+            Enter your username and password, then activate the Login button.
+        </p>
+        <form id="loginForm" novalidate aria-describedby="formHelp">
             <div class="form-group">
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="username" required>
-                <span class="error" id="usernameError"></span>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    spellcheck="false"
+                    aria-required="true"
+                    aria-describedby="usernameHelp usernameError"
+                    required>
+                <p id="usernameHelp" class="assistive-text">Use your account username.</p>
+                <span class="error" id="usernameError" role="alert"></span>
             </div>
             
             <div class="form-group">
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-                <span class="error" id="passwordError"></span>
+                <div class="password-row">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        autocapitalize="none"
+                        autocorrect="off"
+                        spellcheck="false"
+                        inputmode="text"
+                        aria-required="true"
+                        aria-describedby="passwordHelp passwordError"
+                        required>
+                    <button type="button" id="togglePassword" class="secondary-btn" aria-controls="password" aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+                <p id="passwordHelp" class="assistive-text">Password is case sensitive. For voice typing, activate Show first, dictate, then activate Hide.</p>
+                <span class="error" id="passwordError" role="alert"></span>
             </div>
             
             <button type="submit">Login</button>
         </form>
-        <div id="message"></div>
-    </div>
+        <div id="message" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
     <script src="improved.js"></script>
 </body>
 </html>
