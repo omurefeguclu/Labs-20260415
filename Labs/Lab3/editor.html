@@ -1,0 +1,23 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 3 Ergonomic Editor</title>
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <header>
+    <h1>Ergonomic Editor</h1>
+    <div class="controls">
+      <label>Font size <input id="fontSize" type="range" min="14" max="28" value="16" /></label>
+      <button data-theme="normal">Normal</button>
+      <button data-theme="high">High Contrast</button>
+      <span class="hint">Shortcuts: Ctrl/Cmd+S save, Ctrl/Cmd+B break reminder.</span>
+    </div>
+  </header>
+  <textarea id="editor" aria-label="Text editor" placeholder="Write here..."></textarea>
+  <p id="status" role="status" aria-live="polite"></p>
+  <script src="editor.js"></script>
+</body>
+</html>

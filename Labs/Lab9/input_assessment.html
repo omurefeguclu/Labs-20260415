@@ -1,0 +1,18 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Lab 9 Input Device Evaluation</title><link rel="stylesheet" href="input.css"></head>
+<body>
+<main>
+  <h1>Input Device Assessment</h1>
+  <form id="deviceForm">
+    <label>Device type
+      <select id="type"><option>Mouse</option><option>Keyboard</option><option>Touchpad</option><option>Stylus</option></select>
+    </label>
+    <label>Average error rate (%) <input id="error" type="number" min="0" max="100" value="4"></label>
+    <label>Discomfort score (1-10) <input id="discomfort" type="number" min="1" max="10" value="3"></label>
+    <label>Task time (sec) <input id="time" type="number" min="1" value="30"></label>
+    <button type="submit">Assess Device</button>
+  </form>
+  <pre id="report"></pre>
+</main>
+<script src="input.js"></script>
+</body></html>

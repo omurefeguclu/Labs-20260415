@@ -1,0 +1,10 @@
+﻿:root{--bg:#fff;--fg:#111;--accent:#0d47a1;--size:16px}
+body{font-family:Verdana,Arial,sans-serif;background:var(--bg);color:var(--fg);font-size:var(--size);margin:0}
+header{padding:1rem;background:#e3f2fd}
+main{padding:1rem;max-width:780px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:.5rem;border:2px solid #000}
+label{display:block;margin-top:.8rem}
+input,textarea,button{width:100%;box-sizing:border-box;padding:.6rem;margin-top:.3rem}
+button{cursor:pointer;background:var(--accent);color:#fff;border:none;border-radius:8px}
+.high-contrast{--bg:#000;--fg:#fff;--accent:#ffbf00}

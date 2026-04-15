@@ -1,0 +1,18 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Lab 4 Prototype</title><link rel="stylesheet" href="prototype.css"></head>
+<body>
+<main class="wrap">
+<h1>Checkout Prototype</h1>
+<div class="ab-toggle" role="group" aria-label="A/B Toggle">
+  <button data-variant="A">Variant A</button>
+  <button data-variant="B">Variant B</button>
+</div>
+<form id="checkoutForm">
+  <label>Email <input id="email" type="email" required></label>
+  <label>Address <input id="address" required></label>
+  <label>Card <input id="card" required pattern="[0-9 ]{12,19}"></label>
+  <button id="submitBtn" type="submit">Complete Purchase</button>
+</form>
+<p id="msg" role="status" aria-live="polite"></p>
+</main>
+<script src="prototype.js"></script>
+</body></html>

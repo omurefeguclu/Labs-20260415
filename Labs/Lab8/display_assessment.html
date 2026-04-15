@@ -1,0 +1,16 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Lab 8 Display Assessment</title>
+<link rel="stylesheet" href="display.css"></head>
+<body>
+<main>
+  <h1>Display Quality Assessment</h1>
+  <form id="displayForm">
+    <label>Luminance Contrast Ratio <input id="contrast" type="number" step="0.1" min="1" value="4.5"></label>
+    <label>Font size (px) <input id="font" type="number" min="8" value="16"></label>
+    <label>Glare level (0-10) <input id="glare" type="number" min="0" max="10" value="2"></label>
+    <button type="submit">Evaluate</button>
+  </form>
+  <pre id="result"></pre>
+</main>
+<script src="display.js"></script>
+</body></html>

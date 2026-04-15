@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lab 5 Accessible Page</title>
+<link rel="stylesheet" href="accessible.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><h1>Accessible Demo</h1></header>
+<main id="main">
+  <img src="https://via.placeholder.com/640x200" alt="Decorative city skyline with clear foreground path" />
+  <form id="a11yForm">
+    <label for="name">Name</label>
+    <input id="name" required />
+    <label for="note">Note</label>
+    <textarea id="note"></textarea>
+    <button type="submit">Send</button>
+    <p id="live" role="status" aria-live="polite"></p>
+  </form>
+  <div class="toolbar" role="group" aria-label="Accessibility controls">
+    <button id="contrastBtn">Toggle High Contrast</button>
+    <button id="textBtn">Increase Text Size</button>
+  </div>
+</main>
+<script src="accessible.js"></script>
+</body>
+</html>

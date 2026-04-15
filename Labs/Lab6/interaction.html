@@ -1,0 +1,21 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lab 6 Interaction Design</title><link rel="stylesheet" href="interaction.css"></head>
+<body>
+<main>
+  <h1>Interaction Playground</h1>
+  <p>Drag cards to reorder. Swipe area supports pointer gestures.</p>
+  <section id="help" aria-live="polite">Tip: drag an item and press Undo if needed.</section>
+  <ul id="cards" class="cards">
+    <li draggable="true">Plan</li>
+    <li draggable="true">Build</li>
+    <li draggable="true">Test</li>
+  </ul>
+  <div class="actions">
+    <button id="undoBtn">Undo</button>
+    <button id="redoBtn">Redo</button>
+  </div>
+  <div id="gestureZone" tabindex="0">Gesture zone (swipe left/right)</div>
+</main>
+<script src="interaction.js"></script>
+</body></html>

@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Display Assessment - ISO 9241 Lab</title>
+    <link rel="stylesheet" href="visual.css">
+</head>
+<body>
+    <header>
+        <h1>Visual Display Requirements Assessment</h1>
+        <nav>
+            <button id="qualityBtn">Display Quality</button>
+            <button id="readabilityBtn">Readability Test</button>
+            <button id="ergonomicsBtn">Ergonomics</button>
+            <button id="complianceBtn">Compliance Check</button>
+            <button id="generateReportBtn">Generate Report</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="assessment-setup">
+            <h2>Assessment Configuration</h2>
+            <form id="assessmentConfigForm">
+                <div class="form-group">
+                    <label for="displayType">Display Type:</label>
+                    <select id="displayType">
+                        <option value="lcd">LCD Monitor</option>
+                        <option value="led">LED Display</option>
+                        <option value="oled">OLED Screen</option>
+                        <option value="crt">CRT Monitor</option>
+                        <option value="projector">Projector</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="screenSize">Screen Size (inches):</label>
+                    <input type="number" id="screenSize" min="10" max="100" value="24">
+                </div>
+                
+                <div class="form-group">
+                    <label for="resolution">Resolution:</label>
+                    <select id="resolution">
+                        <option value="hd">1920x1080 (HD)</option>
+                        <option value="fhd">1920x1080 (Full HD)</option>
+                        <option value="qhd">2560x1440 (QHD)</option>
+                        <option value="uhd">3840x2160 (UHD)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="environment">Environment:</label>
+                    <select id="environment">
+                        <option value="office">Office</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="medical">Medical</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="primary-btn">Start Assessment</button>
+            </form>
+        </section>
+
+        <section class="quality-assessment" id="qualitySection" style="display: none;">
+            <h2>Display Quality Assessment</h2>
+            
+            <div class="quality-tests">
+                <div class="test-panel">
+                    <h3>Color Accuracy Test</h3>
+                    <div class="color-swatches">
+                        <div class="swatch" data-color="#FF0000" style="background-color: #FF0000;"></div>
+                        <div class="swatch" data-color="#00FF00" style="background-color: #00FF00;"></div>
+                        <div class="swatch" data-color="#0000FF" style="background-color: #0000FF;"></div>
+                        <div class="swatch" data-color="#FFFF00" style="background-color: #FFFF00;"></div>
+                        <div class="swatch" data-color="#FF00FF" style="background-color: #FF00FF;"></div>
+                        <div class="swatch" data-color="#00FFFF" style="background-color: #00FFFF;"></div>
+                    </div>
+                    <button id="colorTestBtn">Run Color Test</button>
+                    <div id="colorResults"></div>
+                </div>
+                
+                <div class="test-panel">
+                    <h3>Brightness & Contrast Test</h3>
+                    <div class="brightness-test">
+                        <div class="brightness-scale">
+                            <div class="scale-item" data-level="0" style="background-color: black;"></div>
+                            <div class="scale-item" data-level="25" style="background-color: #404040;"></div>
+                            <div class="scale-item" data-level="50" style="background-color: #808080;"></div>
+                            <div class="scale-item" data-level="75" style="background-color: #C0C0C0;"></div>
+                            <div class="scale-item" data-level="100" style="background-color: white;"></div>
+                        </div>
+                    </div>
+                    <button id="brightnessTestBtn">Run Brightness Test</button>
+                    <div id="brightnessResults"></div>
+                </div>
+                
+                <div class="test-panel">
+                    <h3>Pixel Response Test</h3>
+                    <div class="pixel-test">
+                        <div class="pixel-grid">
+                            <div class="pixel-row">
+                                <div class="pixel" style="background-color: white;"></div>
+                                <div class="pixel" style="background-color: black;"></div>
+                                <div class="pixel" style="background-color: white;"></div>
+                                <div class="pixel" style="background-color: black;"></div>
+                            </div>
+                            <div class="pixel-row">
+                                <div class="pixel" style="background-color: black;"></div>
+                                <div class="pixel" style="background-color: white;"></div>
+                                <div class="pixel" style="background-color: black;"></div>
+                                <div class="pixel" style="background-color: white;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="pixelTestBtn">Run Pixel Test</button>
+                    <div id="pixelResults"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="readability-test" id="readabilitySection" style="display: none;">
+            <h2>Readability & Legibility Test</h2>
+            
+            <div class="readability-controls">
+                <div class="control-group">
+                    <label for="fontSize">Font Size:</label>
+                    <input type="range" id="fontSize" min="8" max="72" value="16">
+                    <span id="fontSizeValue">16px</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="fontFamily">Font Family:</label>
+                    <select id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Georgia">Georgia</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="textColor">Text Color:</label>
+                    <input type="color" id="textColor" value="#000000">
+                </div>
+                
+                <div class="control-group">
+                    <label for="bgColor">Background Color:</label>
+                    <input type="color" id="bgColor" value="#FFFFFF">
+                </div>
+            </div>
+            
+            <div class="readability-sample">
+                <h3>Readability Sample Text</h3>
+                <p id="sampleText">
+                    The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet and is commonly used for font readability testing. The legibility of text depends on several factors including font size, typeface, color contrast, and spacing between characters and lines.
+                </p>
+            </div>
+            
+            <div class="readability-metrics">
+                <button id="calculateReadabilityBtn">Calculate Readability Metrics</button>
+                <div id="readabilityResults"></div>
+            </div>
+        </section>
+
+        <section class="ergonomics-assessment" id="ergonomicsSection" style="display: none;">
+            <h2>Ergonomic Assessment</h2>
+            
+            <div class="ergonomics-tests">
+                <div class="test-panel">
+                    <h3>Viewing Distance Test</h3>
+                    <div class="distance-guide">
+                        <p>Position yourself at a comfortable viewing distance from the screen.</p>
+                        <div class="distance-indicator">
+                            <div class="optimal-zone">Optimal Zone (20-28 inches)</div>
+                            <div class="comfort-zone">Comfort Zone (28-40 inches)</div>
+                        </div>
+                    </div>
+                    <button id="distanceTestBtn">Measure Distance</button>
+                    <div id="distanceResults"></div>
+                </div>
+                
+                <div class="test-panel">
+                    <h3>Viewing Angle Test</h3>
+                    <div class="angle-guide">
+                        <p>Adjust your viewing angle to be perpendicular to the screen surface.</p>
+                        <div class="angle-visualization">
+                            <div class="screen-surface"></div>
+                            <div class="optimal-angle"></div>
+                        </div>
+                    </div>
+                    <button id="angleTestBtn">Check Angle</button>
+                    <div id="angleResults"></div>
+                </div>
+                
+                <div class="test-panel">
+                    <h3>Lighting Assessment</h3>
+                    <div class="lighting-test">
+                        <p>Ensure adequate lighting and minimize glare on the screen.</p>
+                        <div class="lighting-zones">
+                            <div class="zone adequate">Adequate Lighting</div>
+                            <div class="zone glare">Potential Glare</div>
+                            <div class="zone dark">Too Dark</div>
+                        </div>
+                    </div>
+                    <button id="lightingTestBtn">Assess Lighting</button>
+                    <div id="lightingResults"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="compliance-check" id="complianceSection" style="display: none;">
+            <h2>ISO 9241 Compliance Check</h2>
+            
+            <div class="compliance-checklist">
+                <h3>Visual Display Requirements Checklist</h3>
+                
+                <div class="compliance-item">
+                    <input type="checkbox" id="req1">
+                    <label for="req1">Display luminance meets minimum requirements (≥ 35 cd/m²)</label>
+                </div>
+                
+                <div class="compliance-item">
+                    <input type="checkbox" id="req2">
+                    <label for="req2">Color contrast ratio meets WCAG guidelines (≥ 4.5:1)</label>
+                </div>
+                
+                <div class="compliance-item">
+                    <input type="checkbox" id="req3">
+                    <label for="req3">Character height meets legibility requirements (≥ 0.15° visual angle)</label>
+                </div>
+                
+                <div class="compliance-item">
+                    <input type="checkbox" id="req4">
+                    <label for="req4">Refresh rate meets flicker-free requirements (≥ 60 Hz)</label>
+                </div>
+                
+                <div class="compliance-item">
+                    <input type="checkbox" id="req5">
+                    <label for="req5">Viewing angle supports ergonomic requirements (± 45°)</label>
+                </div>
+                
+                <div class="compliance-item">
+                    <input type="checkbox" id="req6">
+                    <label for="req6">Anti-glare treatment applied to reduce reflections</label>
+                </div>
+            </div>
+            
+            <button id="runComplianceCheck">Run Compliance Assessment</button>
+            <div id="complianceResults"></div>
+        </section>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>Assessment Results</h2>
+            <div class="results-tabs">
+                <button class="tab-btn active" data-tab="summary">Summary</button>
+                <button class="tab-btn" data-tab="quality">Quality</button>
+                <button class="tab-btn" data-tab="readability">Readability</button>
+                <button class="tab-btn" data-tab="ergonomics">Ergonomics</button>
+                <button class="tab-btn" data-tab="compliance">Compliance</button>
+            </div>
+            
+            <div class="tab-content">
+                <div id="summaryTab" class="tab-panel active">
+                    <h3>Assessment Summary</h3>
+                    <div id="assessmentSummary"></div>
+                </div>
+                
+                <div id="qualityTab" class="tab-panel">
+                    <h3>Display Quality Results</h3>
+                    <div id="qualityResults"></div>
+                </div>
+                
+                <div id="readabilityTab" class="tab-panel">
+                    <h3>Readability Assessment</h3>
+                    <div id="readabilityAssessment"></div>
+                </div>
+                
+                <div id="ergonomicsTab" class="tab-panel">
+                    <h3>Ergonomic Evaluation</h3>
+                    <div id="ergonomicsEvaluation"></div>
+                </div>
+                
+                <div id="complianceTab" class="tab-panel">
+                    <h3>Compliance Status</h3>
+                    <div id="complianceStatus"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification" aria-live="polite"></div>
+    
+    <script src="visual.js"></script>
+</body>
+</html>

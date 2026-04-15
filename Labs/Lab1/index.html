@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab 1 - ISO 9241 Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title">ISO 9241 Login Demo</h1>
+    <p class="hint">Goal: effectiveness, efficiency, and satisfaction.</p>
+    <form id="loginForm" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required minlength="3" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" required minlength="8" />
+
+      <button type="submit">Sign in</button>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

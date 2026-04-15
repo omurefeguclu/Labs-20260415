@@ -1,0 +1,4 @@
+﻿body{font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#e0f2fe,#dcfce7);margin:0;padding:1rem}
+main{max-width:760px;margin:auto;background:#fff;border-radius:12px;padding:1rem;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+button{padding:.65rem 1rem;background:#0f766e;color:#fff;border:none;border-radius:8px}
+pre{background:#0f172a;color:#f8fafc;padding:.8rem;border-radius:8px;overflow:auto}
